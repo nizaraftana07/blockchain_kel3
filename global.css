@@ -1,0 +1,262 @@
+:root {
+  --hijau-tua: #0f172a;
+  --hijau: #1e293b;
+  --hijau-muda: #334155;
+  --hijau-pucat: #f1f5f9;
+  --krem: #f8fafc;
+  --krem-gelap: #e2e8f0;
+  --amber: #f59e0b;
+  --amber-terang: #fbbf24;
+  --amber-tua: #b45309;
+  --teks: #0f172a;
+  --teks-redup: #64748b;
+  --garis: #cbd5e1;
+  --putih: #ffffff;
+  --merah: #dc2626;
+  --merah-pucat: #fee2e2;
+  --biru: #2563eb;
+  --biru-pucat: #dbeafe;
+  --radius: 12px;
+  --bayangan: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--teks);
+  background: var(--krem);
+}
+
+header {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: var(--putih);
+  padding: 28px 20px 22px;
+  text-align: center;
+  border-bottom: 3px solid var(--amber);
+}
+
+header h1 {
+  margin: 0 0 6px;
+  font-size: 1.9rem;
+}
+
+header .subtitle {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 0.98rem;
+}
+
+.menu {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 6px;
+  background: #1e293b;
+  padding: 10px 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.menu a {
+  color: var(--amber-terang);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 6px 12px;
+  border-radius: 999px;
+  transition: background 0.2s;
+}
+
+.menu a:hover {
+  background: var(--hijau-muda);
+  color: var(--putih);
+}
+
+section {
+  scroll-margin-top: 70px;
+}
+
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 20px 16px 48px;
+}
+
+footer {
+  text-align: center;
+  color: var(--teks-redup);
+  font-size: 0.85rem;
+  padding: 18px 16px 28px;
+}
+
+.card {
+  background: var(--putih);
+  border: 1px solid var(--garis);
+  border-radius: var(--radius);
+  box-shadow: var(--bayangan);
+  padding: 20px 24px;
+  margin-bottom: 20px;
+}
+
+.card h2 {
+  margin: 0 0 12px;
+  font-size: 1.25rem;
+  color: var(--hijau-tua);
+  border-bottom: 2px solid var(--krem-gelap);
+  padding-bottom: 8px;
+}
+
+.card h3 {
+  font-size: 1.05rem;
+  color: var(--hijau-muda);
+  margin: 10px 0 6px;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin: 10px 0 4px;
+  color: var(--hijau-tua);
+  font-size: 0.9rem;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 10px 12px;
+  margin: 4px 0 10px;
+  font: inherit;
+  color: var(--teks);
+  background: var(--putih);
+  border: 1px solid var(--garis);
+  border-radius: 8px;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid var(--amber);
+  outline-offset: 1px;
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  color: var(--putih);
+  background: #0f172a;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  margin: 6px 6px 6px 0;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background: var(--hijau-muda);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+.sub-form {
+  background: var(--krem);
+  border: 1px solid var(--garis);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-top: 12px;
+}
+
+.kartu {
+  background: var(--krem);
+  border: 1px solid var(--garis);
+  border-left: 5px solid var(--biru);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 10px 0;
+}
+
+.kartu strong {
+  color: var(--hijau-tua);
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  background: var(--biru-pucat);
+  color: var(--biru);
+}
+
+#elFeed {
+  margin-top: 12px;
+}
+
+#elFeed .item {
+  background: var(--krem);
+  border: 1px solid var(--garis);
+  border-left: 5px solid var(--amber);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 8px 0;
+  font-size: 0.95rem;
+}
+
+#elFeed .item small {
+  color: var(--teks-redup);
+}
+
+.tx {
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  font-weight: 600;
+  border: 1px solid var(--garis);
+  word-break: break-word;
+}
+
+.tx-signing {
+  background: #fef3c7;
+  border-color: var(--amber);
+  color: var(--amber-tua);
+}
+
+.tx-pending {
+  background: var(--biru-pucat);
+  border-color: var(--biru);
+  color: var(--biru);
+}
+
+.tx-confirmed {
+  background: #ecfdf5;
+  border-color: #10b981;
+  color: #065f46;
+}
+
+.tx-gagal {
+  background: var(--merah-pucat);
+  border-color: var(--merah);
+  color: var(--merah);
+}
+
+@media (max-width: 600px) {
+  button {
+    width: 100%;
+    margin: 6px 0;
+  }
+}
