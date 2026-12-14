@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dApp VehiChain — Supply Chain Kendaraan</title>
+    <link rel="stylesheet" href="global.css">
+    <!-- CDN Ethers.js v6 WAJIB dimuat sebelum app.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.7.0/ethers.umd.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>dApp VehiChain</h1>
+        <p class="subtitle">Baca &middot; Tulis &middot; Event &mdash; Manajemen Rantai Pasok Kendaraan</p>
+    </header>
+
+    <!-- Navigasi Menu Sticky -->
+    <nav class="menu">
+        <a href="#seksi-wallet">Wallet</a>
+        <a href="#seksi-data">Data Kendaraan</a>
+        <a href="#seksi-aksi">Aksi Kontrak</a>
+        <a href="#seksi-feed">Live Feed</a>
+    </nav>
+
+    <main>
+        <!-- ===== Bagian 1: Connect Wallet & Role ===== -->
+        <section class="card" id="seksi-wallet">
+            <h2>Connect Wallet & Peran</h2>
+            <button id="btnConnect">Connect Wallet</button>
+            <p>Address: <span id="address">-</span></p>
+            <p>Saldo: <span id="saldo">-</span></p>
+            <p>Peran (Role): <span id="elRole">-</span></p>
+        </section>
+
+        <!-- ===== Bagian 2: Data Kendaraan On-Chain ===== -->
+        <section class="card" id="seksi-data">
+            <h2>Data Kendaraan On-Chain</h2>
+            <label for="cekId">Cek ID Mobil</label>
+            <input type="number" id="cekId" value="1" min="1">
+            <button id="btnMuat">Muat Status Mobil</button>
+            <p>Status: <span id="status">-</span></p>
+            <p>Total Kendaraan: <span id="jumlah">-</span></p>
+            <button id="btnRefresh">Refresh Dashboard</button>
+            <div id="daftar"></div>
+        </section>
+
+        <!-- ===== Bagian 3: Aksi Transaksi Tulis (Write) ===== -->
+        <section class="card" id="seksi-aksi">
+            <h2>Aksi Rantai Pasok Kendaraan</h2>
+            
+            <div class="sub-form" style="margin-top: 20px;">
+                <h3>1. Daftarkan Peserta (Admin)</h3>
+                <label for="regAkun">Alamat Akun</label>
+                <input type="text" id="regAkun" placeholder="0x...">
+                <label for="regRole">Peran</label>
+                <select id="regRole">
+                    <option value="1">Pabrik</option>
+                    <option value="2">Inspektur</option>
+                    <option value="3">Distributor</option>
+                    <option value="4">Dealer</option>
+                </select>
+                <button id="btnRegister">Daftarkan Peserta</button>
+            </div>
+
+            <!-- Form: Buat Kendaraan (Khusus Pabrik) -->
+            <div class="sub-form">
+                <h3>2. Buat Kendaraan Baru (Pabrik)</h3>
+                <label for="inputVin">VIN (17 Karakter)</label>
+                <input type="text" id="inputVin" placeholder="Contoh: 1HGCR2F38HA123456" maxlength="17">
+                <label for="selectModel">Model Kendaraan</label>
+                <select id="selectModel">
+                    <option value="0">Sedan</option>
+                    <option value="1">SUV</option>
+                    <option value="2">Listrik</option>
+                </select>
+                <label for="inputTahun">Tahun Produksi</label>
+                <input type="number" id="inputTahun" placeholder="2024" value="2024">
+                <button id="btnCreateCar">Kirim Transaksi Buat Mobil</button>
+            </div>
+
+            <div class="sub-form" style="margin-top: 20px;">
+                <h3>3. Inspeksi QC (Inspektur)</h3>
+                <label for="inspectId">ID Mobil</label>
+                <input type="number" id="inspectId" placeholder="1">
+                <label for="inspectHasil">Hasil</label>
+                <select id="inspectHasil">
+                    <option value="true">Lulus</option>
+                    <option value="false">Tidak Lulus (alasan wajib)</option>
+                </select>
+                <label for="inspectAlasan">Alasan / Catatan</label>
+                <input type="text" id="inspectAlasan" placeholder="Contoh: rem bermasalah">
+                <button id="btnInspect">Kirim Hasil Inspeksi</button>
+            </div>
+
+            <div class="sub-form" style="margin-top: 20px;">
+                <h3>4. Mulai Perbaikan (Pabrik)</h3>
+                <label for="repairId">ID Mobil</label>
+                <input type="number" id="repairId" placeholder="1">
+                <button id="btnRepair">Mulai Perbaikan</button>
+            </div>
+
+            <div class="sub-form" style="margin-top: 20px;">
+                <h3>5. Selesai Perbaikan (Pabrik)</h3>
+                <label for="completeId">ID Mobil</label>
+                <input type="number" id="completeId" placeholder="1">
+                <button id="btnComplete">Selesaikan Perbaikan</button>
+            </div>
+
+            <div class="sub-form" style="margin-top: 20px;">
+                <h3>6. Inspeksi Ulang (Inspektur)</h3>
+                <label for="reinspectId">ID Mobil</label>
+                <input type="number" id="reinspectId" placeholder="1">
+                <label for="reinspectHasil">Hasil</label>
+                <select id="reinspectHasil">
+                    <option value="true">Lulus</option>
+                    <option value="false">Tidak Lulus (alasan wajib)</option>
+                </select>
+                <label for="reinspectAlasan">Alasan / Catatan</label>
+                <input type="text" id="reinspectAlasan" placeholder="Contoh: rem masih bermasalah">
+                <button id="btnReinspect">Kirim Inspeksi Ulang</button>
+            </div>
+
+            <div class="sub-form" style="margin-top: 20px;">
+                <h3>7. Scrap Kendaraan (Inspektur)</h3>
+                <label for="scrapId">ID Mobil</label>
+                <input type="number" id="scrapId" placeholder="1">
+                <label for="scrapAlasan">Alasan (wajib)</label>
+                <input type="text" id="scrapAlasan" placeholder="Contoh: rangka rusak berat">
+                <button id="btnScrap">Scrap Kendaraan</button>
+            </div>
+
+            <!-- Form: Kirim Kendaraan -->
+            <div class="sub-form" style="margin-top: 20px;">
+                <h3>8. Kirim Kendaraan (Ship)</h3>
+                <label for="shipCarId">ID Mobil</label>
+                <input type="number" id="shipCarId" placeholder="1">
+                <label for="shipTarget">Alamat Tujuan (Distributor / Dealer)</label>
+                <input type="text" id="shipTarget" placeholder="0x...">
+                <button id="btnShipCar">Kirim Kendaraan</button>
+            </div>
+
+            <!-- Form: Terima Kendaraan -->
+            <div class="sub-form" style="margin-top: 20px;">
+                <h3>9. Terima Kendaraan (Receive)</h3>
+                <label for="receiveCarId">ID Mobil</label>
+                <input type="number" id="receiveCarId" placeholder="1">
+                <button id="btnReceiveCar">Terima Kendaraan</button>
+            </div>
+
+            <div class="sub-form" style="margin-top: 20px;">
+                <h3>10. Jual Kendaraan (Dealer)</h3>
+                <label for="sellId">ID Mobil</label>
+                <input type="number" id="sellId" placeholder="1">
+                <label for="sellBuyer">Alamat Pembeli</label>
+                <input type="text" id="sellBuyer" placeholder="0x...">
+                <button id="btnSell">Jual Kendaraan</button>
+            </div>
+
+            <p id="elTx" class="tx" style="display:none;"></p>
+        </section>
+
+        <!-- ===== Bagian 4: Live Feed Event ===== -->
+        <section class="card" id="seksi-feed">
+            <h2>Live Feed &mdash; Aktivitas Kendaraan</h2>
+            <div id="elFeed">Belum ada event real-time.</div>
+        </section>
+    </main>
+
+    <footer>
+        VehiChain dApp &middot; Teknologi &amp; Rekayasa Blockchain
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
